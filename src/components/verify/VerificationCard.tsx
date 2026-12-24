@@ -2,6 +2,17 @@ import Image from 'next/image'
 import { StudentName } from './StudentName'
 import type { CertificateStatus } from '@/types/index'
 
+// Atención Integral 2026: aval del Colegio de Nefrólogos de México
+const CNM_IDS = new Set([
+  'cmuxeqvef00011shkkcv3ixje', // AIPERCH
+  'cmuxgdwau00011sjt4k6ls4x4', // AIPERCHEM
+  'cmuyqsktt00011sjqwwandv2s', // AIPERCHEII
+  'cmuyhczoe00021sjpvo2gqg44', // AIPERCHEMI
+  'cmv8zb96000011sikvx931pqf', // AIPERCHIII
+  'cmva9ag3t00061sirur2sjuxi', // AIPERCHIVI
+  'cmuxhwm8t00011shzlg2soy8l', // CAIPERCH (catedráticos)
+])
+
 // Generations with custom institutional logos and endorsement text
 const GEN2_IDS = new Set([
   'cmp4xe4y300011sj21x9eb0x1',
@@ -131,6 +142,7 @@ export function VerificationCard({ status, folio, studentName, program, issuedDa
   const icon3d = getIcon3d(status)
   const formattedDate = formatDate(issuedDate)
   const isGen2 = generationId != null && GEN2_IDS.has(generationId)
+  const isCnm = generationId != null && CNM_IDS.has(generationId)
 
   return (
     <>
@@ -177,14 +189,16 @@ export function VerificationCard({ status, folio, studentName, program, issuedDa
           </div>
           <div className="px-[22px] pb-5 sm:px-8">
             <Image
-              src={isGen2 ? '/assets/brand/logos_gen2.png' : '/assets/brand/logos_instituciones-01.png'}
+              src={isCnm ? '/assets/brand/logos_cnm.png' : isGen2 ? '/assets/brand/logos_gen2.png' : '/assets/brand/logos_instituciones-01.png'}
               alt="Instituciones avaladoras"
-              width={isGen2 ? 1196 : 1782}
-              height={isGen2 ? 252 : 444}
+              width={isCnm ? 2220 : isGen2 ? 1196 : 1782}
+              height={isCnm ? 346 : isGen2 ? 252 : 444}
               className="h-auto w-full"
             />
             <p className="mt-2.5 text-center text-[11px] leading-relaxed text-[#6b7280]">
-              {isGen2
+              {isCnm
+                ? 'El diploma tiene aval del Colegio de Nefrólogos de México, A.C., Universidad Autónoma del Estado de México, UAEMéx Facultad de Medicina.'
+                : isGen2
                 ? 'El diploma tiene aval del Colegio de Nefrologos de Puebla A.C., SENETO Nefrología, Facultad de Medicina de la UAEMéx.'
                 : 'El diploma tiene aval de la Facultad de Enfermería y Obstetricia, UAEMéx, Colegio de Enfermeras del Estado de México A.C. y Colegio de Nefrologos de Puebla A.C.'}
             </p>
