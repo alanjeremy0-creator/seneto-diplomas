@@ -181,6 +181,7 @@ export default async function GenerationDetailPage({ params }: { params: { id: s
       <section className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200">
         <h2 className="mb-4 text-sm font-medium text-gray-700">Generación de diplomas</h2>
         <GenerationProgress
+          key={status}
           generationId={generation.id}
           status={status as GenerationStatus}
           totalCount={total_count}
