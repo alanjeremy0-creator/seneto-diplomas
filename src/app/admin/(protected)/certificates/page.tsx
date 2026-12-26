@@ -20,15 +20,16 @@ const VALID_STATUSES = new Set<string>(['pending', 'active', 'revoked', 'expired
 const GENERATION_DROPDOWN_SELECT = { id: true, name: true, folio_prefix: true, folio_year: true } as const
 
 interface PageProps {
-  searchParams: {
+  searchParams: Promise<{
     q?: string
     status?: string
     generation_id?: string
     page?: string
-  }
+  }>
 }
 
-export default async function CertificatesPage({ searchParams }: PageProps) {
+export default async function CertificatesPage(props: PageProps) {
+  const searchParams = await props.searchParams
   const session = await getServerSession(authOptions)
 
   // Sanitize query params

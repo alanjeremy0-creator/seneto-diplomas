@@ -9,15 +9,17 @@ import { CertificateDetail } from '@/components/admin/certificates/CertificateDe
 
 export const dynamic = 'force-dynamic'
 
-export async function generateMetadata({ params }: { params: { folio: string } }) {
+export async function generateMetadata(props: { params: Promise<{ folio: string }> }) {
+  const params = await props.params
   return { title: `${params.folio} — Certificados — Seneto` }
 }
 
 interface PageProps {
-  params: { folio: string }
+  params: Promise<{ folio: string }>
 }
 
-export default async function CertificateDetailPage({ params }: PageProps) {
+export default async function CertificateDetailPage(props: PageProps) {
+  const params = await props.params
   const session = await getServerSession(authOptions)
 
   const raw = await prisma.certificate.findUnique({

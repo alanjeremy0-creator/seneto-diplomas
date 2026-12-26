@@ -111,9 +111,9 @@ function PageShell({ children }: { children: React.ReactNode }) {
 export default async function VerifyPage({
   params,
 }: {
-  params: { token: string }
+  params: Promise<{ token: string }>
 }) {
-  const { token } = params
+  const { token } = await params
 
   if (!UUID_V4_RE.test(token)) {
     return (

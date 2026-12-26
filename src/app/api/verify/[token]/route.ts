@@ -14,8 +14,9 @@ const PUBLIC_CERT_SELECT = {
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { token: string } }
+  props: { params: Promise<{ token: string }> }
 ) {
+  const params = await props.params
   try {
     if (!UUID_V4_RE.test(params.token)) {
       throw Errors.VALIDATION('Token de verificación no válido')

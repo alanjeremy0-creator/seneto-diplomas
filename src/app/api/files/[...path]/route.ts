@@ -23,8 +23,9 @@ function inferContentType(filePath: string): string {
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { path: string[] } }
+  props: { params: Promise<{ path: string[] }> }
 ) {
+  const params = await props.params
   try {
     const session = await getServerSession(authOptions)
     if (!session) {

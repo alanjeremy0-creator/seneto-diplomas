@@ -9,8 +9,9 @@ import { logAction } from '@/lib/api/audit'
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  props: { params: Promise<{ id: string }> }
 ) {
+  const params = await props.params
   try {
     const session = await getServerSession(authOptions)
     if (!session) {

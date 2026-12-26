@@ -1,8 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    serverComponentsExternalPackages: ['canvas', 'sharp'],
-  },
+  serverExternalPackages: ['canvas', 'sharp'],
   eslint: {
     ignoreDuringBuilds: false,
   },

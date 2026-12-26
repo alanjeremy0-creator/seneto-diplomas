@@ -29,8 +29,9 @@ const CERT_DETAIL_SELECT = {
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { folio: string } }
+  props: { params: Promise<{ folio: string }> }
 ) {
+  const params = await props.params
   try {
     const session = await getServerSession(authOptions)
     if (!session) {
@@ -62,8 +63,9 @@ export async function GET(
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { folio: string } }
+  props: { params: Promise<{ folio: string }> }
 ) {
+  const params = await props.params
   try {
     const session = await getServerSession(authOptions)
     if (!session) {

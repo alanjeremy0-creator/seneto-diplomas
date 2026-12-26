@@ -1,4 +1,4 @@
-import sharp from 'sharp'
+import sharp, { type OverlayOptions } from 'sharp'
 import { readFile } from 'fs/promises'
 import { join } from 'path'
 
@@ -286,7 +286,7 @@ export async function composeDiplomaPng(params: ComposeDiplomaParams): Promise<B
   const zQr      = { ...DEFAULT_ZONES.qr,          ...fieldZones?.qr }
   const zPhoto   = { ...DEFAULT_ZONES.photo,        ...fieldZones?.photo }
 
-  const overlays: sharp.OverlayOptions[] = []
+  const overlays: OverlayOptions[] = []
 
   // QR code
   const resizedQr = await sharp(qrBuffer)

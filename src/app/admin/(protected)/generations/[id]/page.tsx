@@ -29,7 +29,8 @@ function formatDate(date: Date | string): string {
   })
 }
 
-export default async function GenerationDetailPage({ params }: { params: { id: string } }) {
+export default async function GenerationDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params
   const session = await getServerSession(authOptions)
 
   const where =
